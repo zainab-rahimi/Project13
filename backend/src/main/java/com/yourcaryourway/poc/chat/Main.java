@@ -10,9 +10,11 @@ package com.yourcaryourway.poc.chat;
  *   1. WebSocket ws://localhost:8887/chat      — envoi / réception en direct
  *   2. HTTP      http://localhost:8080/history — historique du salon
  *
- * Voir README.md à la racine du repo pour le périmètre exact de ce PoC,
- * et notamment l'écart assumé avec la décision de l'Architecture
- * Definition Document (v1.1, §5.3) de déléguer le chat/visio à Twilio.
+ * Voir README.md à la racine du repo pour le périmètre exact de ce PoC :
+ * ce serveur a validé l'approche retenue en production (chat en interne,
+ * Architecture Definition Document v1.2, §5.3), mais reste un prototype
+ * (pas d'authentification, pas de fan-out Redis multi-instance, pas de
+ * persistance au-delà du process).
  */
 public class Main {
 

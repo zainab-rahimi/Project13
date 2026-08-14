@@ -11,7 +11,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * clients connectés. En production, ce rôle est tenu par les tables
  * {@code conversations} / {@code messages} du schéma relationnel
  * (voir database/schema.sql et Architecture Definition Document, Fig. 5.2),
- * alimentées via les webhooks Twilio plutôt que par un serveur maison.
+ * alimentées directement par le Module Support.
  */
 public class MessageStore {
 
