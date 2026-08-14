@@ -1,0 +1,12 @@
+{
+  "name": "chat-poc-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PoC frontend — TypeScript brut, sans framework, compilation uniquement via tsc.",
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}

@@ -1,0 +1,9 @@
+# Backend (Maven)
+backend/target/
+
+# Frontend (Node / tsc output)
+frontend/node_modules/
+frontend/dist/
+
+# OS
+.DS_Store
