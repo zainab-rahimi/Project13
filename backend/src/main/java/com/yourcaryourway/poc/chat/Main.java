@@ -12,9 +12,8 @@ package com.yourcaryourway.poc.chat;
  *
  * Voir README.md à la racine du repo pour le périmètre exact de ce PoC :
  * ce serveur a validé l'approche retenue en production (chat en interne,
- * Architecture Definition Document v1.2, §5.3), mais reste un prototype
- * (pas d'authentification, pas de fan-out Redis multi-instance, pas de
- * persistance au-delà du process).
+ * Architecture Definition Document v1.4, §5.3), mais reste un prototype
+ * (pas d'authentification, pas de persistance au-delà du process).
  */
 public class Main {
 

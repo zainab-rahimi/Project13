@@ -18,10 +18,12 @@ Ce PoC a rempli son rôle : c'est lui qui a établi qu'un chat en direct
 « maison » (WebSocket, sans dépendance à un fournisseur tiers) est
 suffisamment simple à construire pour ne pas justifier une externalisation
 à la Twilio — décision désormais actée dans l'Architecture Definition
-Document (v1.2, §5.3, §6), après que l'appel vidéo a été retiré du
-périmètre. Le principe technique de ce PoC (serveur WebSocket, diffusion
-des messages en temps réel) **est** l'approche de production, pas une
-alternative à elle.
+Document (v1.4, §5.3, §6), après que l'appel vidéo a été retiré du
+périmètre. Le déploiement retenu pour ce projet est volontairement simple
+(un seul serveur applicatif, voir AD Document §3 « Simplicité
+opérationnelle pour la V1 »), donc le principe technique de ce PoC
+(un processus unique qui diffuse les messages en mémoire) **est**
+l'approche de production, pas une approximation d'elle.
 
 Cela dit, ce code reste un prototype, pas l'implémentation de production.
 Écarts encore ouverts, à ne pas perdre de vue :
@@ -29,13 +31,6 @@ Cela dit, ce code reste un prototype, pas l'implémentation de production.
 - **Langage/stack** : Java ici, contre NestJS/Node.js pour l'API de
   production (§5.3 de l'AD Document) — choisi uniquement pour la rapidité
   d'écriture de ce PoC.
-- **Pas de fan-out multi-instance** : ce serveur diffuse les messages en
-  mémoire, à l'intérieur d'un seul processus. En production, le Module
-  Support tourne sur plusieurs conteneurs ECS Fargate derrière un load
-  balancer ; sans le composant Redis Pub/Sub prévu dans l'AD Document
-  (Fig. 5.3), deux clients connectés à des instances différentes ne se
-  verraient jamais. Ce PoC ne teste pas ce cas — un seul processus, donc
-  un seul salon partagé par construction.
 - **Pas d'authentification** : la connexion WebSocket de production doit
   être authentifiée par le même jeton JWT que le reste de l'API.
 - **Pas de persistance** : l'historique vit en mémoire ici ; en
@@ -100,7 +95,6 @@ déjà tourner.
 ## Ce que ce PoC ne fait pas (volontairement)
 
 - Pas d'authentification, pas de gestion de plusieurs salons/conversations.
-- Pas de fan-out multi-instance (Redis Pub/Sub) — voir la section ci-dessus.
 - Pas de persistance au-delà du redémarrage du process.
 - Pas de messagerie asynchrone (canal distinct, hors périmètre de ce PoC).
 - Pas d'interface soignée.
