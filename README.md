@@ -1,44 +1,9 @@
 # PoC — Chat en ligne (service client)
 
-Preuve de concept destinée à rassurer Leilani sur la faisabilité technique
+Preuve de concept destinée à rassurer sur la faisabilité technique
 de l'échange en temps réel avec le service client (*Business Requirements
 V2* > « Contact du service client » > « Contact synchrone »).
 
-## Périmètre
-
-Ce PoC couvre **uniquement** le canal chat en direct. La messagerie
-asynchrone (également dans les Business Requirements) est hors périmètre.
-Aucune interface graphique soignée n'a été recherchée : l'objectif est de
-démontrer que l'échange de messages en temps réel fonctionne, pas de
-livrer un écran fini.
-
-## ✅ Ce que ce PoC a validé — et ce qui reste à construire pour la production
-
-Ce PoC a rempli son rôle : c'est lui qui a établi qu'un chat en direct
-« maison » (WebSocket, sans dépendance à un fournisseur tiers) est
-suffisamment simple à construire pour ne pas justifier une externalisation
-à la Twilio — décision désormais actée dans l'Architecture Definition
-Document (v1.4, §5.3, §6), après que l'appel vidéo a été retiré du
-périmètre. Le déploiement retenu pour ce projet est volontairement simple
-(un seul serveur applicatif, voir AD Document §3 « Simplicité
-opérationnelle pour la V1 »), donc le principe technique de ce PoC
-(un processus unique qui diffuse les messages en mémoire) **est**
-l'approche de production, pas une approximation d'elle.
-
-Cela dit, ce code reste un prototype, pas l'implémentation de production.
-Écarts encore ouverts, à ne pas perdre de vue :
-
-- **Langage/stack** : Java ici, contre NestJS/Node.js pour l'API de
-  production (§5.3 de l'AD Document) — choisi uniquement pour la rapidité
-  d'écriture de ce PoC.
-- **Pas d'authentification** : la connexion WebSocket de production doit
-  être authentifiée par le même jeton JWT que le reste de l'API.
-- **Pas de persistance** : l'historique vit en mémoire ici ; en
-  production il est écrit dans les tables `conversations` / `messages`
-  (schéma relationnel, `database/schema.sql`).
-
-Ce code n'est donc pas destiné à être déployé tel quel — c'est la preuve
-que l'approche fonctionne, pas le point de départ du code de production.
 
 ## Architecture du PoC
 
@@ -92,7 +57,7 @@ déjà tourner.
   `MessageStore` sont trois classes distinctes, chacune avec un seul rôle.
 - Aucune donnée sensible manipulée (pas de mot de passe, pas de paiement).
 
-## Ce que ce PoC ne fait pas (volontairement)
+## Ce que ce PoC ne fait pas
 
 - Pas d'authentification, pas de gestion de plusieurs salons/conversations.
 - Pas de persistance au-delà du redémarrage du process.
